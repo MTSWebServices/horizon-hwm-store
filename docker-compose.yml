@@ -8,9 +8,9 @@ services:
       POSTGRES_USER: horizon
       POSTGRES_PASSWORD: 123UsedForTestOnly
     ports:
-      - 5432:5432
+      - 127.0.0.1:5432:5432
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data:rw
     healthcheck:
       test: pg_isready
       start_period: 5s
@@ -26,7 +26,7 @@ services:
       HORIZON__AUTH__ACCESS_TOKEN__SECRET_KEY: 234UsedForTestOnly
       HORIZON__AUTH__PROVIDER: horizon.backend.providers.auth.dummy.DummyAuthProvider
     ports:
-      - 8000:8000
+      - 127.0.0.1:8000:8000
     depends_on:
       db:
         condition: service_healthy
